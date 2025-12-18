@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ArogyaMitra | Result</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>Hello {{ name }} 👋</h2>
+
+  <div class="card {% if severity == 'Severe' %}severe{% else %}mild{% endif %}">
+
+    <h3>
+      {% if severity == "Severe" %}
+        🔴 Severe Condition
+      {% else %}
+        🟢 Mild Condition
+      {% endif %}
+    </h3>
+
+    <p><b>AI Confidence:</b> {{ prob }}%</p>
+
+    <!-- Confidence Meter -->
+    <div class="meter">
+      <div class="fill" data-width="{{ prob }}"></div>
+    </div>
+
+    <!-- Result text -->
+    <p id="resultText">{{ result }}</p>
+
+    <!-- Read aloud -->
+    <button
+      type="button"
+      onclick="speakResult(
+        document.getElementById('resultText').innerText,
+        '{{ lang }}'
+      )">
+      🔊 Read Result Aloud
+    </button>
+
+    <br><br>
+
+    {% if severity == "Severe" %}
+      <button onclick="window.location.href='/appointment'">
+        🏥 Book Doctor Appointment
+      </button>
+    {% else %}
+      <h4>💊 Suggested Care</h4>
+      <ul>
+        <li>Paracetamol (for fever / pain)</li>
+        <li>ORS / Fluids</li>
+        <li>Proper rest and sleep</li>
+      </ul>
+    {% endif %}
+
+  </div>
+
+</div>
+
+<!-- Animate meter -->
+<script>
+  const fill = document.querySelector(".fill");
+  if (fill) {
+    fill.style.width = fill.dataset.width + "%";
+  }
+</script>
+
+<!-- Voice script -->
+<script src="{{ url_for('static', filename='voice.js') }}"></script>
+
+</body>
+</html>
